@@ -46,7 +46,7 @@ class TablaExamen extends HTMLElement {
     <td>
       <button class="btn-editar" data-id="${ex.id}" data-accion="actualizar">Actualizar</button>
       <button class="btn-eliminar" data-id="${ex.id}" data-accion="eliminar">Eliminar</button>
-      <button data-id="${ex.id}" y data-accion="preguntas"> Preguntas </button>  
+      <button data-id="${ex.id}" data-accion="preguntas"> Preguntas </button>
     </td>
   </tr>
 `).join('')}

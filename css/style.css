@@ -108,7 +108,7 @@ label {
 }
 
 #mensaje-error {
-    color: var(--color-de-error);
+    color: var(--color-error);
 }
 
 #paso-datos,
