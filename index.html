@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Examenes Disponibles</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <main>
+    <h1> Examenes Disponibles </h1>
+    <section id="paso-datos" hidden>
+      <h2>Tus datos</h2>
+      <form-estudiante></form-estudiante>
+    </section>
+    <section id="paso-examen" hidden>
+      <exam-runner></exam-runner>
+    </section>
+    <section id="paso-resultado" hidden>
+      <resultado-examen></resultado-examen>
+    </section>
+    <lista-examenes> </lista-examenes>
+  </main>
+  <script type="module" src="js/components/lista-examenes.js"> </script>
+  <script type="module" src="js/components/form-estudiante.js"></script>
+  <script type="module" src="js/components/examen-iniciador.js"> </script>
+  <script type="module" src="js/components/resultado-examen.js"></script>
+  <script type="module" src="js/index.js"> </script>
+</body>
+
+</html>
