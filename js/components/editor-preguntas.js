@@ -8,23 +8,26 @@ class EditorPreguntas extends HTMLElement {
     }
     connectedCallback() {
         // un solo listener para todos los botones del editor
-        this.shadowRoot.addEventListener('click', (e) => {
-            if (e.target.dataset.accion === 'eliminar-pregunta') {
-                // avisa que se quiere eliminar esa pregunta
-                this.dispatchEvent(new CustomEvent('pregunta-eliminar', {
-                    detail: { examenId: this.examenActual.id, preguntaId: e.target.dataset.id },
-                    bubbles: true,
-                    composed: true
-                }));
-                if (e.target.dataset.accion === 'editar-pregunta') {
-                    const p = this.examenActual.preguntas.find(x => x.id === e.target.dataset.id); // busca la pregunta
-                    this.cargarPregunta(p); // la pasa al formulario
-                }
-                if (e.target.id === 'cancelar-edicion') {
-                    this.mostrar(this.examenActual); // redibuja limpio
-                }
-            }
-        });
+            this.shadowRoot.addEventListener('click', (e) => {
+        // eliminar pregunta
+        if (e.target.dataset.accion === 'eliminar-pregunta') {
+            // avisa que se quiere eliminar esa pregunta
+            this.dispatchEvent(new CustomEvent('pregunta-eliminar', {
+                detail: { examenId: this.examenActual.id, preguntaId: e.target.dataset.id },
+                bubbles: true,
+                composed: true
+            }));
+        }
+        // editar pregunta
+        if (e.target.dataset.accion === 'editar-pregunta') {
+            const p = this.examenActual.preguntas.find(x => x.id === e.target.dataset.id); // busca la pregunta
+            this.cargarPregunta(p); // la pasa al formulario
+        }
+        // cancelar edicion
+        if (e.target.id === 'cancelar-edicion') {
+            this.mostrar(this.examenActual); // redibuja limpio
+        }
+    });
         // cuando se envia el formulario de la pregunta
         this.shadowRoot.addEventListener('submit', (evento) => {
             evento.preventDefault();

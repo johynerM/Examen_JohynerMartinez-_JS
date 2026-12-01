@@ -23,6 +23,7 @@ class ListaExamenes extends HTMLElement {
   }
 
   // dibuja una tarjeta por cada examen recibido
+  // dibuja una tarjeta por cada examen recibido
   render(examenes) {
     this.shadowRoot.innerHTML = `
     <link rel="stylesheet" href="css/componentes.css" >
@@ -31,7 +32,7 @@ class ListaExamenes extends HTMLElement {
           <li class="tarjeta">
             <h2>${ex.titulo}</h2>
             <p>${ex.tiempo} min · Aprobación: ${ex.porcentajeAprobacion}%</p>
-            <button type="button" data-id="${ex.id}">Presentar</button>
+            <button type="button" data-id="${ex.id}" ${ex.preguntas.length === 0 ? 'disabled' : ''}>Presentar</button>
           </li>
         `).join('')}
       </ul>
